@@ -1,80 +1,79 @@
 # Effective QUE for Maass: conditional Lean 4 formalization
 
-This project provides a reproducible Lean 4 development for Bingrong Huang's *Effective QUE for Maass* manuscript, with proof sources, verification records and a review of the correspondence with the paper.
+A reproducible Lean development for Bingrong Huang's *Effective QUE for Maass*, covering the stated conditional proof chains in Sections 2–6 and the appendix.
 
-**The integrated build and axiom audit passed on 14 December 2026. The formalization is conditional on explicitly stated inputs; complete realizations of the actual Maass forms and some geometric constructions remain open.**
+**The strengthening checkpoint passed its integrated build and complete axiom audit on 15 December 2026. The conclusions about actual Maass forms remain conditional on explicitly listed inputs and concrete family realizations.**
 
-[Fixed verification release](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/checkpoint-2026-12-14) · [Chinese report](VERIFICATION_REPORT_ZH.md) · [Author's website](https://bingronghuang.github.io/)
+[Fixed strengthening release](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/checkpoint-2026-12-15) · [Chinese report](VERIFICATION_REPORT_ZH.md) · [Author's website](https://bingronghuang.github.io/)
 
-## Verification results
+## What was added
+
+This increment adds 16 proof modules and preserves all 340 non-root production Lean files from the preceding revision byte for byte. The manuscript snapshot is unchanged.
+
+- **Actual cutoff derivatives:** differentiation under the convolution integral, commuting mixed partials, scaling, and identification with the existing normalized smooth cutoff. Its weighted C³ bound follows with a constant independent of the smoothing width and the set being smoothed.
+- **Finite patching:** genuine products and finite sums preserve the `h⁻³` rate. Value support implies support of all derivatives; the estimate covers unbounded domains with fixed multiplier data.
+- **Actual hyperbolic measure:** quadratic ball-area bounds and an `O(rh)` annulus bound for mathlib's Poincaré metric and invariant measure, uniform in every upper-half-plane center. A new constructor connects these estimates to shrinking balls through explicit quotient assumptions.
+- **Explicit parameters and general smoothing:** a closed parameter formula with proved strict margins; exact default saving `660185/32006016 > 1/50`; domain rate `η/4` and relative-ball rate `(η−5β)/4` for `0<β<η/5`, with the same arithmetic data and common starting ranges.
+
+## Verification record
 
 | Check | Result |
 |---|---|
-| Production source files | 341, all successfully built |
-| Reused sources | 325 earlier Lean files, unchanged byte for byte |
-| New sources | 15 proof modules and one integrated entry point |
-| Environment audit | 6,080 declarations, including private and generated declarations |
+| Production Lean sources | 357, integrated build successful |
+| Preserved previous sources | 340 non-root files, unchanged by SHA256 |
+| Complete declaration audit | 6,313 declarations, including private and generated declarations |
 | Permitted axiom dependencies | Only `propext`, `Classical.choice` and `Quot.sound` |
-| Source checks | No `sorry`, `admit`, added mathematical `axiom` or `native_decide` in production sources |
-| Toolchain | Lean 4.36.0, with dependency revisions locked |
+| Production source checks | No `sorry`, `admit`, added mathematical `axiom` or `native_decide` |
+| Environment | Lean 4.36.0; mathlib and all dependency revisions locked |
 
-Declaration counts include definitions and generated helpers; they are not counts of independent manuscript theorems. The recorded build succeeded with some compatibility and unused-parameter warnings.
+Declaration counts include definitions and generated helpers; they are not counts of independent manuscript theorems. Compatibility and style warnings remain in the successful integrated build log.
 
-## Mathematical scope
+The archive contains a statement review checking hypotheses, objects, normalization, parameter ranges and uniformity separately from the kernel audit. Internal reviews found no blocking mismatch in the added statements. These reviews are not endorsements by an external mathematician.
 
-The archive brings together the existing developments for Sections 2–6 and the appendix, together with the latest additions:
+## What remains conditional
 
-- The general saving formula and parameter optimization, retaining the full stated parameter ranges and the required strict margins. At the default parameters, the saving is proved to exceed `1/50`.
-- Equivalence of the old and new conventions for negative Fourier coefficients, including the corresponding series and shifted products.
-- Conditional deductions for fixed domains and shrinking balls, using positive measures and mass integrals, with the exponents, uniform constants and starting ranges made explicit.
-- Auxiliary results for smooth convolution cutoffs, finite group averaging, derivative-kernel scaling, weighted derivative bounds, and hyperbolic area estimates.
+Foundational automorphic spectral Parseval and other original analytic/arithmetic results remain named inputs with exact formal types and manuscript literature attributions. The upstream audit links to pinned mathlib results where they apply; Euclidean Plancherel and finite dimensional spectral theory are not substituted for the automorphic spectral decomposition.
 
-The earlier main theorem derives the rate `1/50` from explicitly specified arithmetic, analytic and geometric data, including the appendix weak bounds proved within the development. The general-saving theorem requires body inputs at its selected parameter; inputs available only at the earlier fixed parameter cannot be substituted silently.
+The local convolution and finite-patching proofs do not automatically construct the modular atlas, its nonlinear coordinate pullbacks, or the required actual test families. Domain boundary strips and quotient projection/multiplicity still require realization. The new actual hyperbolic-area bounds use coarse uniform constants; the exact radial area formula is not proved here. Per-factor Gamma estimates, some other original inputs and certified algorithms for all effective constants remain explicit. The varying-level remark is outside this level one development.
 
-The domain and ball theorems require realized cutoff families. The supporting lemmas do not yet construct all required charts, test functions, weighted derivative identities, boundary-layer area estimates and quotient-projection multiplicities on the actual modular surface. The two new corollaries therefore remain conditional at this geometric interface.
+The new main wrappers take body data at the actual explicit parameter and appendix data for that body's identical arithmetic family. Inputs valid only at the former fixed parameter are not silently reused.
 
-Other remaining obligations include the actual Maass forms and their spectral realization, some cited upstream inputs, uniform Gamma Stirling estimates for individual factors, and executable certificates for all effective constants. The varying-level remark is outside this level one development.
+## Download and check
 
-The kernel checks that the formal conclusions follow from their stated hypotheses. The separate coverage and statement reviews assess how those hypotheses, objects and quantifiers correspond to the manuscript. Together these provide evidence for the covered proof chains; they do not constitute a complete formalization of every argument in the paper.
+Download the **named proof ZIP** from the [fixed release](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/checkpoint-2026-12-15):
 
-## Download and reproduce
+[maass_que_public_verified_20261215_4f25a1accb07.zip](https://github.com/bingronghuang/effective-que-maass-lean/releases/download/checkpoint-2026-12-15/maass_que_public_verified_20261215_4f25a1accb07.zip)
 
-The complete Lean project is the **named ZIP attachment** on the [fixed release page](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/checkpoint-2026-12-14):
+This Git repository hosts reader pages. Cloning it, or downloading GitHub's automatically generated **Source code (zip/tar.gz)**, retrieves those pages rather than the complete Lean project.
 
-`maass_que_public_verified_20261214_4f25a1accb07.zip`
-
-This Git repository hosts the project overview and reader reports. Cloning it, or downloading GitHub's automatically generated **Source code (zip/tar.gz)**, retrieves those pages rather than the Lean project.
-
-Download and extract the named attachment. With Git, Python 3 and elan installed on Linux, macOS or WSL, enter the extracted project directory and run:
+Extract the named attachment. With Git, Python 3 and elan on Linux, macOS or WSL, enter the extracted source directory and run:
 
 ```sh
 bash scripts/reproduce.sh
 ```
 
-The script fetches the pinned mathlib cache, captures source hashes, builds the integrated project, and audits the axiom dependencies of all project declarations. The Lean version is fixed in `lean-toolchain`; library revisions are fixed in `lake-manifest.json`.
+Readers who prefer explanations to code can begin with these files in the archive:
 
-For the detailed evidence, consult these files inside the archive:
+- `docs/STRENGTHENING_REVIEW_EN.md`: statement and proof-boundary review.
+- `docs/STRENGTHENING_CONVOLUTION.md`, `STRENGTHENING_PATCHING.md`, `STRENGTHENING_GEOMETRY.md`, `STRENGTHENING_PARAMETERS.md`: the four added proof chains.
+- `docs/PAPER_COVERAGE.md`: manuscript-to-proof correspondence.
+- `docs/UPSTREAM_INPUTS.md`: exact retained inputs and library links.
+- `logs/verified-checkpoint.json`: checked source hashes and the complete build/axiom records.
 
-- `docs/PAPER_COVERAGE.md`: correspondence between manuscript results and Lean modules.
-- `docs/INDEPENDENT_REVISION_REVIEW.md`: review of statements, hypotheses, normalization and quantifiers.
-- `docs/CUTOFF_GEOMETRY_REVIEW.md`: proved geometric components and remaining construction obligations.
-- `logs/verified-checkpoint.json`: machine-readable verification record.
-- `provenance/baseline_docs/`: coverage and input reviews from earlier stages.
+The [14 December checkpoint](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/checkpoint-2026-12-14) is preserved. The 325-source earlier preservation manifest and the 340-source previous-revision manifest protect overlapping sets, not 665 distinct files.
 
-## Fixed checkpoint
+## Fixed source and archive
 
-This release refers to the manuscript snapshot identified below. Subsequent manuscript edits are outside this checkpoint. The presentation update of 15 December 2026 changes the reader pages only; the verified ZIP remains unchanged.
-
-Manuscript SHA256:
+Manuscript snapshot SHA256:
 
 ```text
 4F25A1ACCB07E0565F9243571988F674E6AA781F6A8BB607DA2211FB6F01BBCD
 ```
 
-ZIP SHA256 — 395 files, 1,206,981 bytes:
+Proof ZIP SHA256 — 419 files, 1,428,738 bytes:
 
 ```text
-C9348E0000A24A704B09D106156002025CAA6B861F73C0AD9E17C280D4620B00
+E599DBD2CAD62F9DC2CDAAAB82C5CA71A4F693886640693DB38D71F1654A3A07
 ```
 
-All dates above use Asia/Shanghai time. The archive contains the frozen sources and documentation, locked versions, reproduction scripts and successful verification logs.
+Later manuscript edits are outside this fixed checkpoint. All dates above use Asia/Shanghai time. No new copyright license is selected on the author's behalf.
