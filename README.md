@@ -1,59 +1,69 @@
-# Effective QUE for Maass — conditional Lean 4 formalization
+# Effective QUE for Maass: conditional Lean 4 formalization
 
-This repository publishes a reproducible Lean 4 proof archive associated with Bingrong Huang's manuscript. **It does not certify that the whole paper, including all automorphic and geometric realizations, has been completely formalized.**
+This project provides a reproducible Lean 4 development for Bingrong Huang's *Effective QUE for Maass* manuscript, with proof sources, verification records and a review of the correspondence with the paper.
 
-[Download the fixed verification release](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/checkpoint-2026-12-14) · [Author's website](https://bingronghuang.github.io/)
+**The integrated build and axiom audit passed on 14 December 2026. The formalization is conditional on explicitly stated inputs; complete realizations of the actual Maass forms and some geometric constructions remain open.**
 
-## 不看代码，先看这里
+[Fixed verification release](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/checkpoint-2026-12-14) · [Chinese report](VERIFICATION_REPORT_ZH.md) · [Author's website](https://bingronghuang.github.io/)
 
-**本次统一构建和公理依赖检查已通过；验证范围仍是条件性的。** 工程基于此前成果增量更新，原样复用了 325 个旧 Lean 文件，新增 15 个证明模块和 1 个总入口。它保存了第 2–6 节、附录及本次增量的形式化材料、论文对应表、假设复核和剩余缺口。
+## Verification results
 
-| 核查项目 | 结果 |
+| Check | Result |
 |---|---|
-| 生产源文件 | 341 个，统一编译通过 |
-| 全环境声明 | 6,080 个，含私有声明和自动生成的辅助声明 |
-| 工具链 | Lean 4.36.0，mathlib 等依赖按清单锁定 |
-| 公理依赖 | 仅允许标准的 `propext`、`Classical.choice`、`Quot.sound` |
-| 证明占位 | 生产源扫描未发现 `sorry`、`admit`、新增 `axiom` 或 `native_decide` |
+| Production source files | 341, all successfully built |
+| Reused sources | 325 earlier Lean files, unchanged byte for byte |
+| New sources | 15 proof modules and one integrated entry point |
+| Environment audit | 6,080 declarations, including private and generated declarations |
+| Permitted axiom dependencies | Only `propext`, `Classical.choice` and `Quot.sound` |
+| Source checks | No `sorry`, `admit`, added mathematical `axiom` or `native_decide` in production sources |
+| Toolchain | Lean 4.36.0, with dependency revisions locked |
 
-声明数量不是论文独立命题的数量。编译通过说明形式化证明在所列假设下成立；**不能仅凭编译通过，判断论文的数学对象、假设和量词都已经被完整实现。** 这需要另看论文对应表与语义复核。
+Declaration counts include definitions and generated helpers; they are not counts of independent manuscript theorems. The recorded build succeeded with some compatibility and unused-parameter warnings.
 
-本次新增内容包括一般指数公式及参数优化、负 Fourier 系数记号的一致性、固定区域与缩小球的条件性推导，以及平滑和面积估计的辅助证明。
+## Mathematical scope
 
-**尚未完成：** 两个新推论在实际模曲面上的完整 cutoff 构造、坐标拼接与导数连接、边界层面积和商投影重数等。此前的实际 Maass forms 与谱理论实现、若干上游文献和特殊函数输入、全部有效常数的可执行算法证书也仍有未完成部分。变水平 remark 不在此 level one 工程范围内。
+The archive brings together the existing developments for Sections 2–6 and the appendix, together with the latest additions:
 
-因此，建议个人网页使用以下链接文字：
+- The general saving formula and parameter optimization, retaining the full stated parameter ranges and the required strict margins. At the default parameters, the saving is proved to exceed `1/50`.
+- Equivalence of the old and new conventions for negative Fourier coefficients, including the corresponding series and shifted products.
+- Conditional deductions for fixed domains and shrinking balls, using positive measures and mass integrals, with the exponents, uniform constants and starting ranges made explicit.
+- Auxiliary results for smooth convolution cutoffs, finite group averaging, derivative-kernel scaling, weighted derivative bounds, and hyperbolic area estimates.
 
-> Effective QUE for Maass：Lean 4 条件性形式化工程（验证范围、源码与复现资料）
+The earlier main theorem derives the rate `1/50` from explicitly specified arithmetic, analytic and geometric data, including the appendix weak bounds proved within the development. The general-saving theorem requires body inputs at its selected parameter; inputs available only at the earlier fixed parameter cannot be substituted silently.
 
-## Read the evidence
+The domain and ball theorems require realized cutoff families. The supporting lemmas do not yet construct all required charts, test functions, weighted derivative identities, boundary-layer area estimates and quotient-projection multiplicities on the actual modular surface. The two new corollaries therefore remain conditional at this geometric interface.
 
-The complete project is distributed as the named ZIP attachment on the release page. **This Git repository is the landing page; cloning it or downloading GitHub's automatically generated “Source code” archive does not retrieve the Lean project.** Download `maass_que_public_verified_20261214_4f25a1accb07.zip` instead.
+Other remaining obligations include the actual Maass forms and their spectral realization, some cited upstream inputs, uniform Gamma Stirling estimates for individual factors, and executable certificates for all effective constants. The varying-level remark is outside this level one development.
 
-After extracting it, start with:
+The kernel checks that the formal conclusions follow from their stated hypotheses. The separate coverage and statement reviews assess how those hypotheses, objects and quantifiers correspond to the manuscript. Together these provide evidence for the covered proof chains; they do not constitute a complete formalization of every argument in the paper.
 
-- `docs/VERIFICATION_REPORT_ZH.md`: readable Chinese verification report.
-- `docs/PAPER_COVERAGE.md`: manuscript-to-Lean correspondence.
-- `docs/INDEPENDENT_REVISION_REVIEW.md`: statement, hypothesis and normalization review.
-- `docs/CUTOFF_GEOMETRY_REVIEW.md`: completed geometric components and remaining obligations.
-- `logs/verified-checkpoint.json`: machine-readable verification evidence.
-- `provenance/baseline_docs/`: earlier coverage and input reviews.
+## Download and reproduce
 
-The general-saving theorem keeps the body inputs at the chosen parameter explicit. The domain and ball theorems require realized cutoff families; their constituent convolution and geometry lemmas do not yet supply the complete modular-surface realization. The axiom audit checks kernel-proof dependencies, not equivalence between the manuscript and its translation.
+The complete Lean project is the **named ZIP attachment** on the [fixed release page](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/checkpoint-2026-12-14):
 
-## Reproduce
+`maass_que_public_verified_20261214_4f25a1accb07.zip`
 
-Use Linux, macOS, or WSL with Git, Python 3 and elan. Download and extract the named release attachment, enter the extracted project directory, and run:
+This Git repository hosts the project overview and reader reports. Cloning it, or downloading GitHub's automatically generated **Source code (zip/tar.gz)**, retrieves those pages rather than the Lean project.
+
+Download and extract the named attachment. With Git, Python 3 and elan installed on Linux, macOS or WSL, enter the extracted project directory and run:
 
 ```sh
 bash scripts/reproduce.sh
 ```
 
-The project locks the Lean version in `lean-toolchain` and dependency revisions in `lake-manifest.json`. The script fetches the pinned mathlib cache, builds the integrated project and audits all project declarations, including private and generated ones.
+The script fetches the pinned mathlib cache, captures source hashes, builds the integrated project, and audits the axiom dependencies of all project declarations. The Lean version is fixed in `lean-toolchain`; library revisions are fixed in `lake-manifest.json`.
 
-## Fixed checkpoint and integrity
+For the detailed evidence, consult these files inside the archive:
 
-Verification date: 2026-12-14 (Asia/Shanghai). This checkpoint refers to a frozen manuscript snapshot, not automatically to later manuscript edits.
+- `docs/PAPER_COVERAGE.md`: correspondence between manuscript results and Lean modules.
+- `docs/INDEPENDENT_REVISION_REVIEW.md`: review of statements, hypotheses, normalization and quantifiers.
+- `docs/CUTOFF_GEOMETRY_REVIEW.md`: proved geometric components and remaining construction obligations.
+- `logs/verified-checkpoint.json`: machine-readable verification record.
+- `provenance/baseline_docs/`: coverage and input reviews from earlier stages.
+
+## Fixed checkpoint
+
+This release refers to the manuscript snapshot identified below. Subsequent manuscript edits are outside this checkpoint. The presentation update of 15 December 2026 changes the reader pages only; the verified ZIP remains unchanged.
 
 Manuscript SHA256:
 
@@ -61,10 +71,10 @@ Manuscript SHA256:
 4F25A1ACCB07E0565F9243571988F674E6AA781F6A8BB607DA2211FB6F01BBCD
 ```
 
-Release ZIP SHA256 (395 files; 1,206,981 bytes):
+ZIP SHA256 — 395 files, 1,206,981 bytes:
 
 ```text
 C9348E0000A24A704B09D106156002025CAA6B861F73C0AD9E17C280D4620B00
 ```
 
-The archive contains locked versions, proof sources, manuscript provenance, reproduction scripts, successful build and axiom logs, and scope reviews. It excludes local tool installations, dependency caches and private working files. No new copyright license is selected on the author's behalf.
+All dates above use Asia/Shanghai time. The archive contains the frozen sources and documentation, locked versions, reproduction scripts and successful verification logs.
