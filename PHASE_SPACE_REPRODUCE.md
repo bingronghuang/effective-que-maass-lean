@@ -1,4 +1,6 @@
-# Reproduce the PhaseSpace component checkpoint
+# PhaseSpace: reproduce the component proofs
+
+[Project homepage](README.md) · [PhaseSpace overview](PHASE_SPACE.md) · **Secondary extension**
 
 The project uses Lean 4.36.0, commit
 `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`, and mathlib revision
@@ -6,7 +8,7 @@ The project uses Lean 4.36.0, commit
 [`lake-manifest.json`](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/phase-space-components-2026-12-15).
 
 Use the complete release attachment, not GitHub's automatically generated
-archive of the public reader pages. Extract it into a new directory. With
+archive of the reader pages. Extract it into a new directory. With
 the pinned Lean toolchain available on `PATH` (for example through elan),
 obtain the pinned dependency cache and run:
 

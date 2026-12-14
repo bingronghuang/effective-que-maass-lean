@@ -1,4 +1,6 @@
-# Review of correspondence and mathematical boundaries
+# PhaseSpace: statement review and mathematical boundaries
+
+[Project homepage](README.md) · [PhaseSpace overview](PHASE_SPACE.md) · **Secondary extension**
 
 The review compared the implemented statements with the fixed source,
 independently of the compiler. Compilation establishes correctness of the

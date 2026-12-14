@@ -1,4 +1,6 @@
-# Proof dependencies and feasibility
+# PhaseSpace: proof dependencies and feasibility
+
+[Project homepage](README.md) · [PhaseSpace overview](PHASE_SPACE.md) · **Secondary extension**
 
 The source snapshot and Lean/mathlib versions are fixed. Lean 4.36.0 runs
 in the existing Linux environment. The main library gap is mathematical

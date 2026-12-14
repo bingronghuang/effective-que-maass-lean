@@ -1,4 +1,8 @@
-# 相空间 effective QUE 的 Lean 核验范围
+# PhaseSpace：相空间扩展的 Lean 核验范围
+
+[项目主页](README.md) · [中文项目导读](PROJECT_GUIDE_ZH.md)
+
+本页介绍次要的相空间扩展；曲面主项目另见[曲面报告](VERIFICATION_REPORT_ZH.md)。
 
 相空间部分已经进入实际 Lean 证明与编译，但**完整的 canonical Wigner
 QUE 定理尚未完成形式化验证**。既有曲面项目的固定核验结果继续保留，
@@ -36,7 +40,7 @@ QUE 定理尚未完成形式化验证**。既有曲面项目的固定核验结�
 
 每个分项的具体 Lean 名称与稿件公式见英文
 [对应表](PHASE_SPACE_COVERAGE.md)。上述内容只有在独立整合构建与公理审计记录
-通过后，才属于可复现的公开核验成果；单个模块编译不能代替整合记录。
+通过后，才属于可复现的核验成果；单个模块编译不能代替整合记录。
 
 ## 尚不能说整篇相空间稿已经验证
 
@@ -71,8 +75,8 @@ bash scripts/phase_space/check.sh
 新模块导入覆盖及每个声明的公理依赖。旧曲面的生产模块数为 357；
 361 包含辅助审计文件，二者不是同一个计数。
 
-本项目的公开说明以英文为主，本文件单独提供中文导读。个人网页
-可以链接到同一 GitHub 仓库；若专门介绍相空间成果，应链接其英文
+本项目的主要说明以英文为主，本文件单独提供中文导读。个人网页
+可在仓库恢复公开后链接到同一 GitHub 仓库；若专门介绍相空间成果，应链接其英文
 入口，并保留“已核验部分组件、完整定理尚未完成”的范围说明。
 
-完整 Lean 源码、固定快照和审计日志位于[公开版本附件](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/phase-space-components-2026-12-15)。
+完整 Lean 源码、固定快照和审计日志位于[版本附件（需仓库访问权限）](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/phase-space-components-2026-12-15)。

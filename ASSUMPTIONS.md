@@ -1,4 +1,6 @@
-# Upstream inputs and library support
+# Surface: Upstream inputs and library support
+
+[Project homepage](README.md#surface-main-development) · **Surface — main development**
 
 This document describes the mathematical inputs to the project's
 formalization of Sections 2–6 and the appendix. The main theorems are
@@ -40,7 +42,7 @@ ready-made realization of this project's automorphic spectral interface.
 
 The entries below are hypotheses or fields of explicit structures.
 Their exact types, including domains and quantifier order, are part of
-the public sources. They are not declared as Lean axioms.
+the provided sources. They are not declared as Lean axioms.
 
 | Input | Exact project boundary | Internally proved consequences |
 |---|---|---|

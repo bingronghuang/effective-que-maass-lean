@@ -1,4 +1,6 @@
-# Statement and dependency review
+# Surface: Statement and dependency review
+
+[Project homepage](README.md#surface-main-development) · **Surface — main development**
 
 This page explains how the formal statements express the proof of
 *Effective QUE for Maass*: the arithmetic and spectral estimates,
@@ -27,6 +29,19 @@ and `Quot.sound` permitted. Exact source hashes and logs are in the
 machine-readable record (archive: `logs/verified-checkpoint.json`). The record
 certifies the compiled implications; the statement descriptions explain
 their mathematical meaning and input boundary.
+
+The evidence-consistency check confirms that all **6,313 Surface
+declarations** occur unchanged in the combined audit, with the same names,
+source modules, theorem classifications and axiom dependency sets. The
+combined audit adds exactly **355 declarations, all from PhaseSpace**.
+Recorded source, configuration and log hashes match both fixed checkpoints.
+Both named proof archives pass archive-integrity, exact manifest-coverage
+and file-hash checks; the saved downloaded copies are byte-for-byte
+identical to the respective archives.
+
+This comparison checks saved successful kernel audit records and their
+corresponding files. It is **not a fresh kernel compilation**, and it does
+not discharge the remaining mathematical inputs or concrete realizations.
 
 ## Objects, normalization and uniformity
 

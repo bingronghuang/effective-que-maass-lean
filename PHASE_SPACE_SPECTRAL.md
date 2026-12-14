@@ -1,4 +1,6 @@
-# Section 4: spectral estimate
+# PhaseSpace: spectral estimates
+
+[Project homepage](README.md) · [PhaseSpace overview](PHASE_SPACE.md) · **Secondary extension**
 
 This development concerns the fixed phase-space manuscript in
 [`effective_que_phase_space_snapshot.tex`](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/phase-space-components-2026-12-15),

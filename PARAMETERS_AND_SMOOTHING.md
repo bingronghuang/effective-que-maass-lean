@@ -1,4 +1,6 @@
-# Explicit parameters and general smoothing
+# Surface: Explicit parameters and general smoothing
+
+[Project homepage](README.md#surface-main-development) · **Surface — main development**
 
 The parameter and smoothing theorems correspond to the frozen source
 `source/quantitative_maass_que_snapshot.tex`, SHA256
@@ -266,7 +268,7 @@ proving (15) for it remain explicit obligations.
 
 All names in this table are under `PaperRevision`. The project uses the
 pinned Lean 4.36.0 environment. The integrated build and complete axiom
-audit for the public package are identified in
+audit for the proof package are identified in
 `logs/verified-checkpoint.json`.
 
 ## Scope and assumptions

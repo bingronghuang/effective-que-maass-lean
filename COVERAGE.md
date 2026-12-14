@@ -1,4 +1,6 @@
-# Manuscript-to-proof correspondence
+# Surface: Manuscript-to-proof correspondence
+
+[Project homepage](README.md#surface-main-development) · **Surface — main development**
 
 This project formalizes the conditional proof chains for Sections 2–6
 and the appendix of *Effective QUE for Maass*. It includes the arithmetic

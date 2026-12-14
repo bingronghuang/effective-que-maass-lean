@@ -1,4 +1,6 @@
-# Inputs and unresolved realizations
+# PhaseSpace: inputs and unresolved realizations
+
+[Project homepage](README.md) · [PhaseSpace overview](PHASE_SPACE.md) · **Secondary extension**
 
 The PhaseSpace development concerns the fixed manuscript in
 [`source/phase_space/`](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/phase-space-components-2026-12-15). Its target is **not yet

@@ -1,4 +1,6 @@
-# Whittaker normalization and moment estimates
+# PhaseSpace: Whittaker normalization and moment estimates
+
+[Project homepage](README.md) · [PhaseSpace overview](PHASE_SPACE.md) · **Secondary extension**
 
 This development concerns Section 5, `lem:whittaker`, of the fixed
 `source/phase_space/effective_que_phase_space_snapshot.tex`, with SHA256

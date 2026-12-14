@@ -1,4 +1,19 @@
-# Effective QUE for Maass: conditional Lean 4 formalization
+# Effective QUE for Maass: Lean 4 formalization
+
+**Private working repository pending the paper's public release.** Access to
+the pages and proof packages requires an authorized GitHub account. The
+repository can be made public after the paper is released.
+
+The main development is **Surface**, for effective QUE on the modular
+surface. Its scope, inputs, results and verification evidence are presented
+first. **PhaseSpace** is a separate, secondary extension described at the
+end of this page.
+
+[Surface: main development](#surface-main-development) ·
+[PhaseSpace: secondary extension](#phasespace-secondary-extension) ·
+[Chinese project guide](PROJECT_GUIDE_ZH.md)
+
+## Surface: main development
 
 This project formalizes the quantitative QUE argument in Bingrong Huang's
 *Effective QUE for Maass*, covering the stated proof chains in Sections 2–6
@@ -17,16 +32,7 @@ realization are separate obligations, detailed below.
 [Manuscript correspondence](COVERAGE.md) ·
 [Chinese report](VERIFICATION_REPORT_ZH.md)
 
-## Surface and phase space
-
-The surface conditional formalization described below and the independent
-[PhaseSpace development](PHASE_SPACE.md) share this repository and its
-pinned toolchain. PhaseSpace has checked component proofs and a separate
-build/audit record; **its canonical Wigner main theorem remains incomplete**.
-See its [coverage](PHASE_SPACE_COVERAGE.md), [inputs](PHASE_SPACE_INPUTS.md)
-and separate [Chinese report](PHASE_SPACE_REPORT_ZH.md).
-
-## Surface mathematical coverage
+### Mathematical results and proof chain
 
 | Part of the paper | Formalized argument |
 |---|---|
@@ -56,7 +62,7 @@ its stated inputs. The resulting saving is exactly
 `0 < β < η/5`. Parameter inequalities and rational comparisons are Lean
 proofs, not numerical experiments.
 
-## Assumptions and remaining scope
+### Inputs and remaining realization obligations
 
 The retained inputs are explicit hypotheses or fields of structures, not
 added mathematical axioms. Their types specify the objects, normalization,
@@ -92,7 +98,7 @@ ranges. Full algorithmic effectivity remains outside the formalization.
 The varying-level remark concerns a different family and is also outside
 this level one development.
 
-## Surface verification evidence
+### Build and audit evidence
 
 The integrated build and complete declaration audit passed on
 **15 December 2026 (Asia/Shanghai)**.
@@ -115,13 +121,14 @@ source hashes and the hashes of the complete build and axiom logs. The
 audit establishes that the formal conclusions follow from their displayed
 hypotheses; it does not by itself establish the outstanding realizations.
 
-## Download and reproduce the surface checkpoint
+### Obtain the proof project and reproduce
 
-[Public repository](https://github.com/bingronghuang/effective-que-maass-lean) ·
-[Verified project release](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/checkpoint-2026-12-15)
+[Repository](https://github.com/bingronghuang/effective-que-maass-lean) ·
+[Surface proof package](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/checkpoint-2026-12-15)
 
 Download **[maass_que_lean_verified_4f25a1accb07.zip](https://github.com/bingronghuang/effective-que-maass-lean/releases/download/checkpoint-2026-12-15/maass_que_lean_verified_4f25a1accb07.zip)**
-from the release. This named attachment contains the complete project.
+from the release while signed in with repository access. This named
+attachment contains the complete surface proof project.
 GitHub's automatically generated **Source code (zip/tar.gz)** and a clone
 of the landing repository contain reader pages rather than the Lean project.
 
@@ -152,3 +159,35 @@ The fixed manuscript snapshot SHA256 is:
 
 The verification refers to this snapshot. No copyright license is selected
 on the author's behalf.
+
+## PhaseSpace: secondary extension
+
+The independent PhaseSpace development studies canonical Wigner pairings
+on `SL2(Z)\SL2(R)`, with arbitrary smooth tests in a fixed compact set,
+the ordinary weighted `C4` norm, and the target logarithmic saving `1/50`.
+It shares the pinned toolchain and applicable Surface proofs, retaining
+their hypotheses. **The canonical Wigner QUE main theorem remains
+incomplete.** Wigner pairings are not assumed to be positive measures.
+
+Checked components include infinite angular pairings, holomorphic
+coefficient moments and frequency summation, spectral summation and a
+noncompact weighted `L2` pairing, Whittaker energy and mass deductions,
+covering vector-field identities, and strict parameter comparisons.
+Uniform Gamma/Fourier and Whittaker pointwise estimates, complete spectral
+and quotient realizations, and the final geometric assembly remain open.
+
+The separate integrated audit covers 23 PhaseSpace sources (including the
+root) and 355 PhaseSpace declarations, within 380 sources and 6,668
+declarations overall. These include generated helpers and do not measure
+the percentage of the manuscript proved. The fixed Surface package and
+its own audit remain separate.
+
+[PhaseSpace overview](PHASE_SPACE.md) ·
+[Coverage](PHASE_SPACE_COVERAGE.md) ·
+[Inputs and open obligations](PHASE_SPACE_INPUTS.md) ·
+[Reproduction](PHASE_SPACE_REPRODUCE.md) ·
+[Chinese report](PHASE_SPACE_REPORT_ZH.md)
+
+The [PhaseSpace component package](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/phase-space-components-2026-12-15)
+contains the checked extension together with the Surface sources. It is
+marked as a partial component release and requires repository access.

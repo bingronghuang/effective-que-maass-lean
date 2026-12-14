@@ -1,4 +1,6 @@
-# Phase-space verification plan
+# PhaseSpace: verification plan
+
+[Project homepage](README.md) · [PhaseSpace overview](PHASE_SPACE.md) · **Secondary extension**
 
 ## Status and organization
 
@@ -66,7 +68,7 @@ inputs/remaining obligations table. Save successful build logs, the full
 axiom audit, exact source hashes and reproduction commands. Mark partial
 results as partial and do not recycle the surface verification status.
 
-The public project can contain distinct Surface and PhaseSpace sections
+The project can contain distinct Surface and PhaseSpace sections
 with their own scope reports and checkpoints. Reuse the existing repository
 and publication workflow; do not overwrite the fixed surface release or
 publish an unverified phase-space claim. Public reader pages should remain

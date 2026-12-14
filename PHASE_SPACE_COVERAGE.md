@@ -1,4 +1,6 @@
-# Phase-space manuscript correspondence
+# PhaseSpace: manuscript correspondence
+
+[Project homepage](README.md) · [PhaseSpace overview](PHASE_SPACE.md) · **Secondary extension**
 
 **The canonical Wigner QUE theorem is not yet fully formalized.** This
 table separates component proofs from complete manuscript claims. Build

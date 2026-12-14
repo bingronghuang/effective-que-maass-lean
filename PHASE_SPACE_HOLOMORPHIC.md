@@ -1,4 +1,6 @@
-# Holomorphic coefficients, frequency summation, and final parameters
+# PhaseSpace: holomorphic coefficients, frequency summation and parameters
+
+[Project homepage](README.md) · [PhaseSpace overview](PHASE_SPACE.md) · **Secondary extension**
 
 The `PhaseSpace.Holomorphic` modules formalize the arithmetic blocks and the
 near, middle, and far frequency summation in Section 3 of the

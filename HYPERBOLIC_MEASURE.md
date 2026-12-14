@@ -1,4 +1,6 @@
-# Hyperbolic ball and annulus area estimates
+# Surface: Hyperbolic ball and annulus area estimates
+
+[Project homepage](README.md#surface-main-development) · **Surface — main development**
 
 Date: 2026-12-15 (Asia/Shanghai).
 
@@ -142,7 +144,7 @@ range appearing elsewhere in the paper.
 
 Both production modules compiled successfully with the pinned Lean
 toolchain. Local development logs record those direct builds; the
-public validation evidence is the final integrated build and complete
+recorded validation evidence is the final integrated build and complete
 axiom audit identified in `logs/verified-checkpoint.json`.
 No `sorry`, `admit`, added mathematical axiom, or native computation
 certificate is used in these proofs.

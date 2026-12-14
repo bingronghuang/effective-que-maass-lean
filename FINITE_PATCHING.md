@@ -1,4 +1,6 @@
-# Finite patching of convolution cutoffs
+# Surface: Finite patching of convolution cutoffs
+
+[Project homepage](README.md#surface-main-development) · **Surface — main development**
 
 The local convolution calculation must survive multiplication by fixed
 partition functions and finite summation. The project proves this

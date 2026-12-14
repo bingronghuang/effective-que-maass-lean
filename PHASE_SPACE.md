@@ -1,4 +1,6 @@
-# Phase-space effective QUE: checked components
+# PhaseSpace: checked components and open main theorem
+
+[Project homepage](README.md) · **PhaseSpace — secondary extension**
 
 **The canonical Wigner QUE theorem is not yet fully formalized.** This
 development in the same repository contains genuine Lean proofs of
@@ -53,7 +55,7 @@ declarations**, with private and generated declarations included.
 Only `propext`, `Classical.choice` and `Quot.sound` occur as axiom
 dependencies. The source scan rejects proof placeholders, new mathematical
 axioms and `native_decide`. All 361 surface Lean files in the baseline
-manifest are unchanged. The previous fixed surface release is retained.
+manifest are unchanged. The fixed surface release is retained.
 Declaration counts are not counts of manuscript theorems or completion
 percentages.
 
@@ -69,7 +71,7 @@ BEA93A48A249CC5BC653C6FEEF0A87E85AAC935F92357F2C538DF08C36D5D5F0
 
 The named archive contains the surface project and the checked PhaseSpace
 sources, fixed snapshots, coverage/input tables, exact build logs and full
-declaration audit. A clone of this public landing repository, or GitHub's
+declaration audit. A clone of this reader repository, or GitHub's
 automatic source ZIP, contains the reader pages rather than the proof project.
 
 Archive SHA256:
