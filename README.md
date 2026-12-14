@@ -17,7 +17,16 @@ realization are separate obligations, detailed below.
 [Manuscript correspondence](COVERAGE.md) ·
 [Chinese report](VERIFICATION_REPORT_ZH.md)
 
-## Mathematical coverage
+## Surface and phase space
+
+The surface conditional formalization described below and the independent
+[PhaseSpace development](PHASE_SPACE.md) share this repository and its
+pinned toolchain. PhaseSpace has checked component proofs and a separate
+build/audit record; **its canonical Wigner main theorem remains incomplete**.
+See its [coverage](PHASE_SPACE_COVERAGE.md), [inputs](PHASE_SPACE_INPUTS.md)
+and separate [Chinese report](PHASE_SPACE_REPORT_ZH.md).
+
+## Surface mathematical coverage
 
 | Part of the paper | Formalized argument |
 |---|---|
@@ -83,7 +92,7 @@ ranges. Full algorithmic effectivity remains outside the formalization.
 The varying-level remark concerns a different family and is also outside
 this level one development.
 
-## Verification evidence
+## Surface verification evidence
 
 The integrated build and complete declaration audit passed on
 **15 December 2026 (Asia/Shanghai)**.
@@ -106,7 +115,7 @@ source hashes and the hashes of the complete build and axiom logs. The
 audit establishes that the formal conclusions follow from their displayed
 hypotheses; it does not by itself establish the outstanding realizations.
 
-## Download and reproduce
+## Download and reproduce the surface checkpoint
 
 [Public repository](https://github.com/bingronghuang/effective-que-maass-lean) ·
 [Verified project release](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/checkpoint-2026-12-15)
