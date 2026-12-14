@@ -1,79 +1,145 @@
 # Effective QUE for Maass: conditional Lean 4 formalization
 
-A reproducible Lean development for Bingrong Huang's *Effective QUE for Maass*, covering the stated conditional proof chains in Sections 2–6 and the appendix.
+This project formalizes the quantitative QUE argument in Bingrong Huang's
+*Effective QUE for Maass*, covering the stated proof chains in Sections 2–6
+and the appendix. It provides Lean sources, a manuscript correspondence
+table, a statement review, explicit input interfaces, locked dependencies,
+and reproducible build and axiom-audit records.
 
-**The strengthening checkpoint passed its integrated build and complete axiom audit on 15 December 2026. The conclusions about actual Maass forms remain conditional on explicitly listed inputs and concrete family realizations.**
+**The main conclusions are proved from explicitly stated arithmetic,
+analytic, spectral and geometric inputs.** The formal development establishes
+the implications between those inputs and the conclusions. Identifying all
+inputs with actual Maass forms and completing the modular-surface geometric
+realization are separate obligations, detailed below.
 
-[Fixed strengthening release](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/checkpoint-2026-12-15) · [Chinese report](VERIFICATION_REPORT_ZH.md) · [Author's website](https://bingronghuang.github.io/)
+[Statement review](VERIFICATION_REPORT_EN.md) ·
+[Assumptions and library support](ASSUMPTIONS.md) ·
+[Manuscript correspondence](COVERAGE.md) ·
+[Chinese report](VERIFICATION_REPORT_ZH.md)
 
-## What was added
+## Mathematical coverage
 
-This increment adds 16 proof modules and preserves all 340 non-root production Lean files from the preceding revision byte for byte. The manuscript snapshot is unchanged.
+| Part of the paper | Formalized argument |
+|---|---|
+| Section 2 | Hecke and Satake identities, conductor and normalization calculations, the eighth prime moment, adjoint Euler comparison, and derived Bessel and coefficient bounds |
+| Section 3 | Spectral energy with the ordinary weighted C³ norm, weighted spectral sums, period estimates and the spectral QUE estimate |
+| Section 4 | The rough and small prime moments, exceptional-set estimate, affine sieve application, shifted-sum estimate and limiting exponent |
+| Section 5 | Poincaré and Fourier manipulations, signed coefficient identities, partition estimates, continuous zero mode and mass normalization |
+| Section 6 | Combination of the adjoint ranges, strict parameter inequalities, explicit parameter selection, the uniform quantitative conclusion and qualitative limit |
+| Appendix | Local second moments, coefficient moments, contour and Fourier arguments, sampled-block estimates and the degree-three and degree-six weak bounds |
+| Domain and shrinking-ball corollaries | Positive-measure smoothing and actual mass-integral deductions, conditional on the required cutoff families; local convolution derivatives, finite averaging and patching, and actual upper-half-plane area bounds |
 
-- **Actual cutoff derivatives:** differentiation under the convolution integral, commuting mixed partials, scaling, and identification with the existing normalized smooth cutoff. Its weighted C³ bound follows with a constant independent of the smoothing width and the set being smoothed.
-- **Finite patching:** genuine products and finite sums preserve the `h⁻³` rate. Value support implies support of all derivatives; the estimate covers unbounded domains with fixed multiplier data.
-- **Actual hyperbolic measure:** quadratic ball-area bounds and an `O(rh)` annulus bound for mathlib's Poincaré metric and invariant measure, uniform in every upper-half-plane center. A new constructor connects these estimates to shrinking balls through explicit quotient assumptions.
-- **Explicit parameters and general smoothing:** a closed parameter formula with proved strict margins; exact default saving `660185/32006016 > 1/50`; domain rate `η/4` and relative-ball rate `(η−5β)/4` for `0<β<η/5`, with the same arithmetic data and common starting ranges.
+The [correspondence table](COVERAGE.md) gives the Lean proof routes
+and the scope of each manuscript item. A row in this table does not assert
+that every upstream theorem used there has been re-proved in Lean.
 
-## Verification record
+The parameter argument covers `0 < δ3, δ6 ≤ 1` and proves the saving
+
+```math
+\eta=\min\left\{\frac{\delta_6^2}{24}
+ (1+\delta_6/18),\frac{\delta_3^2}{16}\right\}.
+```
+
+The appendix supplies the weak exponents `δ3 = 2/3` and `δ6 = 29/42` from
+its stated inputs. The resulting saving is exactly
+`660185/32006016 > 1/50`. With realized cutoff data, a smooth-test saving
+`η` yields a domain rate `η/4` and a relative-ball rate `(η−5β)/4` for
+`0 < β < η/5`. Parameter inequalities and rational comparisons are Lean
+proofs, not numerical experiments.
+
+## Assumptions and remaining scope
+
+The retained inputs are explicit hypotheses or fields of structures, not
+added mathematical axioms. Their types specify the objects, normalization,
+ranges and uniform constants consumed by the proofs. The
+[input table](ASSUMPTIONS.md) identifies their exact source files
+and links to applicable mathlib results at the pinned revision.
+
+| Input group | What is supplied |
+|---|---|
+| Spectral theory | Automorphic Parseval with its discrete and continuous spectra, spectral coefficient and integration-by-parts identities, Weyl counting, and the stated uniform sup-norm bound |
+| Period and special-function formulas | Watson's formula, unfolding and parity identities, Bessel identities, and the required uniform per-factor Gamma estimates |
+| Arithmetic and L-functions | The common Hecke/Satake family, original analytic continuation, functional equations and Euler/Hadamard identities, real nonvanishing near 1, adjoint lower bounds and analytic zero data, symmetric fourth theory and its logarithmic-derivative bound, and elementary analytic bounds in the period interfaces |
+| Sieve | A uniform classical large-sieve theorem for intervals and excluded residue classes; the project's shifted-sum application and moment deductions are proved |
+| Geometric and continuous-spectrum realization | The actual modular test space, coordinate charts and pullbacks, the cusp-mass bound, Eisenstein growth and Mellin-contour/constant-term identities, cutoff-family identification, domain boundary strips, and quotient projection and multiplicity estimates |
+
+The local convolution derivatives and their C³ estimates, finite products
+and sums, and ball/annulus estimates for mathlib's actual Poincaré metric
+and invariant measure are proved. Completing the corresponding modular
+atlas and test-family connections still requires work. The area estimates
+use sufficient uniform bounds; equality with the exact radial area formula
+is not established for the actual measure in these modules.
+
+The normalization is the unnormalized area `dμ = dx dy/y²`, total area
+`π/3`, mass density `|φ|²`, and constant contribution `3/π`. The test norm
+uses the paper's ten ordinary partial derivatives through order three,
+with the corresponding powers of height. The statement review checks these
+objects, the order of the uniform quantifiers, parameter ranges, and the
+use of the same arithmetic data in the body and appendix.
+
+Explicit real formulas and uniform existence statements do not certify
+executable numerical algorithms for all effective constants and starting
+ranges. Full algorithmic effectivity remains outside the formalization.
+The varying-level remark concerns a different family and is also outside
+this level one development.
+
+## Verification evidence
+
+The integrated build and complete declaration audit passed on
+**15 December 2026 (Asia/Shanghai)**.
 
 | Check | Result |
 |---|---|
-| Production Lean sources | 357, integrated build successful |
-| Preserved previous sources | 340 non-root files, unchanged by SHA256 |
-| Complete declaration audit | 6,313 declarations, including private and generated declarations |
+| Production Lean sources | 357; integrated build successful |
+| Audited project declarations | 6,313, including private declarations and generated helpers |
 | Permitted axiom dependencies | Only `propext`, `Classical.choice` and `Quot.sound` |
-| Production source checks | No `sorry`, `admit`, added mathematical `axiom` or `native_decide` |
-| Environment | Lean 4.36.0; mathlib and all dependency revisions locked |
+| Production source scan | No `sorry`, `admit`, added mathematical `axiom` or `native_decide` |
+| Toolchain | Lean 4.36.0; mathlib and dependency revisions locked |
 
-Declaration counts include definitions and generated helpers; they are not counts of independent manuscript theorems. Compatibility and style warnings remain in the successful integrated build log.
+Declaration counts include definitions and generated helpers; they are not
+counts of independent manuscript theorems. Compatibility and style warnings
+are retained in the successful build log. The statement review is an
+internal mathematical correspondence check, distinct from the kernel audit.
 
-The archive contains a statement review checking hypotheses, objects, normalization, parameter ranges and uniformity separately from the kernel audit. Internal reviews found no blocking mismatch in the added statements. These reviews are not endorsements by an external mathematician.
+In the source package, `logs/verified-checkpoint.json` records the checked
+source hashes and the hashes of the complete build and axiom logs. The
+audit establishes that the formal conclusions follow from their displayed
+hypotheses; it does not by itself establish the outstanding realizations.
 
-## What remains conditional
+## Download and reproduce
 
-Foundational automorphic spectral Parseval and other original analytic/arithmetic results remain named inputs with exact formal types and manuscript literature attributions. The upstream audit links to pinned mathlib results where they apply; Euclidean Plancherel and finite dimensional spectral theory are not substituted for the automorphic spectral decomposition.
+[Public repository](https://github.com/bingronghuang/effective-que-maass-lean) ·
+[Verified project release](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/checkpoint-2026-12-15)
 
-The local convolution and finite-patching proofs do not automatically construct the modular atlas, its nonlinear coordinate pullbacks, or the required actual test families. Domain boundary strips and quotient projection/multiplicity still require realization. The new actual hyperbolic-area bounds use coarse uniform constants; the exact radial area formula is not proved here. Per-factor Gamma estimates, some other original inputs and certified algorithms for all effective constants remain explicit. The varying-level remark is outside this level one development.
+Download **[maass_que_lean_verified_4f25a1accb07.zip](https://github.com/bingronghuang/effective-que-maass-lean/releases/download/checkpoint-2026-12-15/maass_que_lean_verified_4f25a1accb07.zip)**
+from the release. This named attachment contains the complete project.
+GitHub's automatically generated **Source code (zip/tar.gz)** and a clone
+of the landing repository contain reader pages rather than the Lean project.
 
-The new main wrappers take body data at the actual explicit parameter and appendix data for that body's identical arithmetic family. Inputs valid only at the former fixed parameter are not silently reused.
-
-## Download and check
-
-Download the **named proof ZIP** from the [fixed release](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/checkpoint-2026-12-15):
-
-[maass_que_public_verified_20261215_4f25a1accb07.zip](https://github.com/bingronghuang/effective-que-maass-lean/releases/download/checkpoint-2026-12-15/maass_que_public_verified_20261215_4f25a1accb07.zip)
-
-This Git repository hosts reader pages. Cloning it, or downloading GitHub's automatically generated **Source code (zip/tar.gz)**, retrieves those pages rather than the complete Lean project.
-
-Extract the named attachment. With Git, Python 3 and elan on Linux, macOS or WSL, enter the extracted source directory and run:
+Extract the named archive. With Git, Python 3 and elan on Linux, macOS or
+WSL, enter its source directory and run:
 
 ```sh
 bash scripts/reproduce.sh
 ```
 
-Readers who prefer explanations to code can begin with these files in the archive:
+The script uses `lean-toolchain` and `lake-manifest.json`, builds the
+integrated root, enumerates the project declarations and checks all axiom
+dependencies. `PUBLICATION_MANIFEST.json` lists the packaged file hashes;
+the release page records the ZIP checksum.
 
-- `docs/STRENGTHENING_REVIEW_EN.md`: statement and proof-boundary review.
-- `docs/STRENGTHENING_CONVOLUTION.md`, `STRENGTHENING_PATCHING.md`, `STRENGTHENING_GEOMETRY.md`, `STRENGTHENING_PARAMETERS.md`: the four added proof chains.
-- `docs/PAPER_COVERAGE.md`: manuscript-to-proof correspondence.
-- `docs/UPSTREAM_INPUTS.md`: exact retained inputs and library links.
-- `logs/verified-checkpoint.json`: checked source hashes and the complete build/axiom records.
+Readers who prefer a mathematical explanation can begin with the four
+documents linked above. Detailed proof notes cover
+[convolution derivatives](CUTOFF_DERIVATIVES.md),
+[finite patching](FINITE_PATCHING.md),
+[hyperbolic measure](HYPERBOLIC_MEASURE.md), and
+[parameters and smoothing](PARAMETERS_AND_SMOOTHING.md).
 
-The [14 December checkpoint](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/checkpoint-2026-12-14) is preserved. The 325-source earlier preservation manifest and the 340-source previous-revision manifest protect overlapping sets, not 665 distinct files.
-
-## Fixed source and archive
-
-Manuscript snapshot SHA256:
+The fixed manuscript snapshot SHA256 is:
 
 ```text
 4F25A1ACCB07E0565F9243571988F674E6AA781F6A8BB607DA2211FB6F01BBCD
 ```
 
-Proof ZIP SHA256 — 419 files, 1,428,738 bytes:
-
-```text
-E599DBD2CAD62F9DC2CDAAAB82C5CA71A4F693886640693DB38D71F1654A3A07
-```
-
-Later manuscript edits are outside this fixed checkpoint. All dates above use Asia/Shanghai time. No new copyright license is selected on the author's behalf.
+The verification refers to this snapshot. No copyright license is selected
+on the author's behalf.
