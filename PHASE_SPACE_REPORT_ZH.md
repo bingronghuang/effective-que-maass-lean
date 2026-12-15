@@ -76,7 +76,7 @@ bash scripts/phase_space/check.sh
 361 包含辅助审计文件，二者不是同一个计数。
 
 本项目的主要说明以英文为主，本文件单独提供中文导读。个人网页
-可在仓库恢复公开后链接到同一 GitHub 仓库；若专门介绍相空间成果，应链接其英文
+可以链接到同一 GitHub 仓库；若专门介绍相空间成果，应链接其英文
 入口，并保留“已核验部分组件、完整定理尚未完成”的范围说明。
 
-完整 Lean 源码、固定快照和审计日志位于[版本附件（需仓库访问权限）](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/phase-space-components-2026-12-15)。
+完整 Lean 源码、固定快照和审计日志位于[公开版本附件](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/phase-space-components-2026-12-15)。

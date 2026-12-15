@@ -120,7 +120,7 @@ bash scripts/reproduce.sh
 ```
 
 `PUBLICATION_MANIFEST.json` 给出包内文件校验值；下载页给出 ZIP 的 SHA256。
-仓库恢复公开后，个人网页可与论文并列放置仓库链接，名称使用
+个人网页可与论文并列放置仓库链接，名称使用
 “Effective QUE for Maass — Conditional Lean 4 formalization”。
 
 本项目对应的稿件快照 SHA256 为：

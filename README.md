@@ -1,8 +1,8 @@
 # Effective QUE for Maass: Lean 4 formalization
 
-**Private working repository pending the paper's public release.** Access to
-the pages and proof packages requires an authorized GitHub account. The
-repository can be made public after the paper is released.
+**This repository and its proof packages are publicly accessible.** No
+GitHub account is required to read the documentation or download the
+named proof archives.
 
 The main development is **Surface**, for effective QUE on the modular
 surface. Its scope, inputs, results and verification evidence are presented
@@ -127,8 +127,8 @@ hypotheses; it does not by itself establish the outstanding realizations.
 [Surface proof package](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/checkpoint-2026-12-15)
 
 Download **[maass_que_lean_verified_4f25a1accb07.zip](https://github.com/bingronghuang/effective-que-maass-lean/releases/download/checkpoint-2026-12-15/maass_que_lean_verified_4f25a1accb07.zip)**
-from the release while signed in with repository access. This named
-attachment contains the complete surface proof project.
+from the public release. This named attachment contains the complete
+surface proof project.
 GitHub's automatically generated **Source code (zip/tar.gz)** and a clone
 of the landing repository contain reader pages rather than the Lean project.
 
@@ -190,4 +190,4 @@ its own audit remain separate.
 
 The [PhaseSpace component package](https://github.com/bingronghuang/effective-que-maass-lean/releases/tag/phase-space-components-2026-12-15)
 contains the checked extension together with the Surface sources. It is
-marked as a partial component release and requires repository access.
+marked as a partial component release and is publicly available.
